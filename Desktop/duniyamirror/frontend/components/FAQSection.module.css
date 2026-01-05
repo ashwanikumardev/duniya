@@ -1,0 +1,127 @@
+.container {
+    margin-top: 60px;
+    padding: 40px;
+    background: rgba(26, 32, 44, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(102, 126, 234, 0.1);
+    border-radius: 16px;
+}
+
+.title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #f7fafc;
+    margin-bottom: 32px;
+    text-align: center;
+}
+
+.faqList {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.faqItem {
+    background: rgba(45, 55, 72, 0.4);
+    border: 1px solid rgba(102, 126, 234, 0.1);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.faqItem:hover {
+    border-color: rgba(102, 126, 234, 0.3);
+}
+
+.faqItem.open {
+    border-color: rgba(102, 126, 234, 0.4);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.1);
+}
+
+.question {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    background: none;
+    border: none;
+    color: #f7fafc;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.question:hover {
+    color: #667eea;
+}
+
+.question span:first-child {
+    flex: 1;
+    padding-right: 16px;
+}
+
+.icon {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+}
+
+.faqItem.open .icon {
+    transform: rotate(180deg);
+}
+
+.answerWrapper {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+
+.faqItem.open .answerWrapper {
+    max-height: 500px;
+}
+
+.answer {
+    padding: 0 24px 24px 24px;
+    color: #cbd5e0;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 24px;
+    }
+
+    .title {
+        font-size: 1.6rem;
+    }
+
+    .question {
+        padding: 16px 20px;
+        font-size: 1rem;
+    }
+
+    .answer {
+        padding: 0 20px 20px 20px;
+        font-size: 0.95rem;
+    }
+
+    .icon {
+        width: 28px;
+        height: 28px;
+        font-size: 1.3rem;
+    }
+}

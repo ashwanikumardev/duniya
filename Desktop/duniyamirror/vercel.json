@@ -1,0 +1,12 @@
+{
+    "crons": [
+        {
+            "path": "/api/blogs/generate",
+            "schedule": "0 9 * * *"
+        },
+        {
+            "path": "/api/blogs/refresh-trends",
+            "schedule": "0 8 * * *"
+        }
+    ]
+}

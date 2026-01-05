@@ -1,0 +1,133 @@
+.breaking {
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-lg);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 4px 16px rgba(250, 112, 154, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 4px 24px rgba(250, 112, 154, 0.6);
+    }
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.badge {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    background: rgba(0, 0, 0, 0.3);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+}
+
+.badgeIcon {
+    font-size: 1.25rem;
+    animation: shake 0.5s ease-in-out infinite;
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(-10deg);
+    }
+
+    75% {
+        transform: rotate(10deg);
+    }
+}
+
+.badgeText {
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: 0.875rem;
+    color: #fff;
+    letter-spacing: 1px;
+}
+
+.content {
+    flex: 1;
+    overflow: hidden;
+}
+
+.headline {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #000;
+    text-decoration: none;
+    display: block;
+    transition: opacity var(--transition-fast);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.headline:hover {
+    opacity: 0.8;
+}
+
+.indicators {
+    display: flex;
+    gap: var(--spacing-xs);
+    flex-shrink: 0;
+}
+
+.indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.3);
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    padding: 0;
+}
+
+.indicator.active {
+    background: #000;
+    transform: scale(1.3);
+}
+
+.indicator:hover {
+    background: rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 768px) {
+    .breaking {
+        padding: var(--spacing-sm);
+    }
+
+    .container {
+        gap: var(--spacing-sm);
+    }
+
+    .headline {
+        font-size: 0.9375rem;
+    }
+
+    .badgeText {
+        font-size: 0.75rem;
+    }
+}
